@@ -7,16 +7,17 @@
     "lastActiveDate": "2026-12-08",
     "stats": {
       "totalPlaytime": 0,
-      "gamesPlayed": 5,
+      "gamesPlayed": 6,
       "daysActive": 2,
-      "gamesLaunched": 5,
+      "gamesLaunched": 6,
       "roomsJoined": 0,
       "playedGames": [
         "spacebar-clicker",
         "stickman-hook",
         "paper-io-2",
         "2048",
-        "slope"
+        "slope",
+        "eaglercraft"
       ],
       "tokens": 0
     },
@@ -27,6 +28,27 @@
         2,
         4
       ],
+      "equipped": []
+    },
+    "tokens": 0,
+    "savedScore": 0
+  },
+  "sullenburger44": {
+    "username": "sullenburger44",
+    "password": "$2b$10$VaGohdwKNpOP2na0RWiKteJz1Dc8gWYg.QDJDjuPop4jk2HCkr.Mu",
+    "createdAt": 1796735941940,
+    "streak": 1,
+    "lastActiveDate": "2026-12-08",
+    "stats": {
+      "totalPlaytime": 0,
+      "gamesPlayed": 0,
+      "daysActive": 1,
+      "gamesLaunched": 0,
+      "roomsJoined": 0,
+      "playedGames": []
+    },
+    "badges": {
+      "unlocked": [],
       "equipped": []
     },
     "tokens": 0,
