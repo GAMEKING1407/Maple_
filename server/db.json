@@ -74,7 +74,8 @@
         "2048",
         "stickman-hook",
         "eaglercraft"
-      ]
+      ],
+      "tokens": 0
     },
     "badges": {
       "unlocked": [
@@ -96,14 +97,16 @@
     "lastActiveDate": "2026-12-08",
     "stats": {
       "totalPlaytime": 0,
-      "gamesPlayed": 2,
+      "gamesPlayed": 3,
       "daysActive": 1,
-      "gamesLaunched": 2,
+      "gamesLaunched": 3,
       "roomsJoined": 0,
       "playedGames": [
         "paper-io-2",
-        "slope"
-      ]
+        "slope",
+        "eaglercraft"
+      ],
+      "tokens": 0
     },
     "badges": {
       "unlocked": [
@@ -111,6 +114,29 @@
       ],
       "equipped": []
     },
-    "tokens": 0
+    "tokens": 0,
+    "savedScore": 0
+  },
+  "nathanielthealpha": {
+    "username": "Nathanielthealpha",
+    "password": "$2b$10$3URHxgm1intclt5bbmPbFOUfaKwauqIxbxA.J3rF//Ka/rjszEGHq",
+    "createdAt": 1796749890917,
+    "streak": 1,
+    "lastActiveDate": "2026-12-08",
+    "stats": {
+      "totalPlaytime": 0,
+      "gamesPlayed": 0,
+      "daysActive": 1,
+      "gamesLaunched": 0,
+      "roomsJoined": 0,
+      "playedGames": [],
+      "tokens": 0
+    },
+    "badges": {
+      "unlocked": [],
+      "equipped": []
+    },
+    "tokens": 0,
+    "savedScore": 0
   }
 }
