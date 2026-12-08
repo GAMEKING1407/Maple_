@@ -24,12 +24,6 @@
     "tags": ["idle", "high-score"]
   },
   {
-    "name": "Paper IO 2",
-    "slug": "paper-io-2",
-    "url": "https://raw.githubusercontent.com/Gams-Offline/Gams/refs/heads/main/g/paperio2.html",
-    "tags": ["high-score"]
-  },
-  {
     "name": "2048",
     "slug": "2048",
     "url": "https://raw.githubusercontent.com/Gams-Offline/Gams/refs/heads/main/g/2048.html",

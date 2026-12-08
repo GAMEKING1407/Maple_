@@ -87,5 +87,30 @@
     },
     "tokens": 0,
     "savedScore": 0
+  },
+  "henry": {
+    "username": "Henry",
+    "password": "$2b$10$pp8QvJYrkzRf/iCUoCR0wun3YhsZLLLghO6w.XIbzWpqmM7VysYTi",
+    "createdAt": 1796749592656,
+    "streak": 1,
+    "lastActiveDate": "2026-12-08",
+    "stats": {
+      "totalPlaytime": 0,
+      "gamesPlayed": 2,
+      "daysActive": 1,
+      "gamesLaunched": 2,
+      "roomsJoined": 0,
+      "playedGames": [
+        "paper-io-2",
+        "slope"
+      ]
+    },
+    "badges": {
+      "unlocked": [
+        1
+      ],
+      "equipped": []
+    },
+    "tokens": 0
   }
 }
