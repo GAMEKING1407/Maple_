@@ -23,7 +23,9 @@
             align-items: center;
             justify-content: center;
             gap: 16px;
-            transition: opacity 0.3s ease;
+            background-color: #0f172a;
+            z-index: 10;
+            transition: opacity 0.25s ease;
           }
           .spinner {
             width: 40px;
@@ -52,24 +54,24 @@
         ]]></style>
       </head>
       <body>
-        <!-- Loading Screen -->
+        <!-- Loading Overlay -->
         <div id="loader">
           <div class="spinner"></div>
           <p id="status">Connecting to Maple...</p>
         </div>
 
-        <!-- Target Frame for External HTML/CSS/JS App -->
+        <!-- Target Frame -->
         <iframe id="app-frame" title="Maple"></iframe>
 
         <script><![CDATA[
-          (async () => {
+          (() => {
             const CONFIG = {
-              baseUrl: "https://jsdelivr.net",
-              endpoints: [
+              mirrors: [
                 "https://jsdelivr.net",
                 "https://jsdelivr.net",
                 "https://jsdelivr.net"
               ],
+              initialPage: "chat.html",
               timeoutMs: 5000
             };
 
@@ -77,46 +79,101 @@
             const loaderEl = document.getElementById("loader");
             const frameEl = document.getElementById("app-frame");
 
-            async function fetchHtml(url) {
+            let activeMirror = null;
+            const pageCache = new Map();
+
+            // Script injected into every loaded page to intercept relative .html link clicks
+            const navInterceptorScript = `
+              <script>
+                document.addEventListener("click", (e) => {
+                  const link = e.target.closest("a");
+                  if (!link) return;
+
+                  const rawHref = link.getAttribute("href");
+                  if (!rawHref || rawHref.startsWith("http") || rawHref.startsWith("#")) return;
+
+                  if (rawHref.endsWith(".html")) {
+                    e.preventDefault();
+                    window.parent.postMessage({ type: "MAPLE_NAVIGATE", page: rawHref }, "*");
+                  }
+                });
+              <\/script>
+            `;
+
+            async function fetchWithTimeout(url) {
               const controller = new AbortController();
               const timer = setTimeout(() => controller.abort(), CONFIG.timeoutMs);
-
               try {
-                const response = await fetch(url, { signal: controller.signal });
+                const res = await fetch(url, { signal: controller.signal });
                 clearTimeout(timer);
-                if (!response.ok) return null;
-                return await response.text();
+                return res.ok ? await res.text() : null;
               } catch {
                 clearTimeout(timer);
                 return null;
               }
             }
 
-            for (const url of CONFIG.endpoints) {
-              statusEl.textContent = `Checking ${new URL(url).hostname}...`;
-              const html = await fetchHtml(url);
+            async function loadPage(pagePath) {
+              const cleanPath = pagePath.replace(/^\.?\//, "");
 
-              if (html) {
-                statusEl.textContent = "Loading interface...";
-                
-                // Inject <base> so relative style.css, badges.js, and chat.js load from jsDelivr
-                const baseTag = `<base href="${CONFIG.baseUrl}" />`;
-                const patchedHtml = html.includes("<head>")
-                  ? html.replace("<head>", `<head>\n    ${baseTag}`)
-                  : `${baseTag}\n${html}`;
-
-                frameEl.srcdoc = patchedHtml;
-
-                frameEl.onload = () => {
-                  frameEl.style.display = "block";
-                  loaderEl.style.opacity = "0";
-                  setTimeout(() => loaderEl.remove(), 300);
-                };
+              // Return from memory cache if already visited
+              if (pageCache.has(cleanPath)) {
+                renderHtml(pageCache.get(cleanPath), activeMirror);
                 return;
               }
+
+              statusEl.textContent = `Loading ${cleanPath}...`;
+              loaderEl.style.display = "flex";
+              loaderEl.style.opacity = "1";
+
+              // Try active mirror first, otherwise fall back through all mirrors
+              const candidates = activeMirror
+                ? [activeMirror, ...CONFIG.mirrors.filter(m => m !== activeMirror)]
+                : CONFIG.mirrors;
+
+              for (const mirror of candidates) {
+                const html = await fetchWithTimeout(`${mirror}${cleanPath}`);
+                if (html) {
+                  activeMirror = mirror;
+                  pageCache.set(cleanPath, html);
+                  renderHtml(html, mirror);
+                  return;
+                }
+              }
+
+              statusEl.textContent = `Failed to load ${cleanPath}.`;
             }
 
-            statusEl.textContent = "Unable to reach any Maple CDN mirror.";
+            function renderHtml(rawHtml, baseUrl) {
+              const baseTag = `<base href="${baseUrl}" />`;
+              let patched = rawHtml.includes("<head>")
+                ? rawHtml.replace("<head>", `<head>\n    ${baseTag}`)
+                : `${baseTag}\n${rawHtml}`;
+
+              patched = patched.includes("</body>")
+                ? patched.replace("</body>", `${navInterceptorScript}\n</body>`)
+                : `${patched}\n${navInterceptorScript}`;
+
+              frameEl.onload = () => {
+                frameEl.style.display = "block";
+                loaderEl.style.opacity = "0";
+                setTimeout(() => {
+                  loaderEl.style.display = "none";
+                }, 250);
+              };
+
+              frameEl.srcdoc = patched;
+            }
+
+            // Listen for link clicks inside the iframe
+            window.addEventListener("message", (event) => {
+              if (event.data?.type === "MAPLE_NAVIGATE" && event.data.page) {
+                loadPage(event.data.page);
+              }
+            });
+
+            // Boot initial page
+            loadPage(CONFIG.initialPage);
           })();
         ]]></script>
       </body>
