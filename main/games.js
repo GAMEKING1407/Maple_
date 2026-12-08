@@ -29,7 +29,7 @@ async function fetchGlobalPlayCounts() {
 
     return data.counts || {};
   } catch (error) {
-    console.error("Could not fetch global play counts:", error);
+    document.write("Could not fetch global play counts:", error);
     return {};
   }
 }
