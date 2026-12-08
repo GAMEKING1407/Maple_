@@ -1,12 +1,4 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
-  width="100%"
-  height="100%"
-  viewBox="0 0 1280 800"
-  preserveAspectRatio="none"
-  style="position:fixed;inset:0;display:block;overflow:hidden;"
->
+<svg xmlns="http://w3.org" width="100%" height="100%">
   <foreignObject
     id="html-container"
     x="0"
@@ -14,11 +6,8 @@
     width="1280"
     height="800"
   >
-    <xhtml:div
-      xmlns="http://www.w3.org/1999/xhtml"
-      id="html-wrapper"
-      style="width:100%;height:100%;overflow:auto;"
-    >
+<svg xmlns="http://w3.org" width="100%" height="100%">
+
       <xhtml:p>Loading Maple...</xhtml:p>
     </xhtml:div>
   </foreignObject>
