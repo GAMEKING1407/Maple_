@@ -9,7 +9,7 @@
       "totalPlaytime": 0,
       "gamesPlayed": 6,
       "daysActive": 2,
-      "gamesLaunched": 6,
+      "gamesLaunched": 7,
       "roomsJoined": 0,
       "playedGames": [
         "spacebar-clicker",
@@ -45,10 +45,44 @@
       "daysActive": 1,
       "gamesLaunched": 0,
       "roomsJoined": 0,
-      "playedGames": []
+      "playedGames": [],
+      "tokens": 0
     },
     "badges": {
       "unlocked": [],
+      "equipped": []
+    },
+    "tokens": 0,
+    "savedScore": 0
+  },
+  "noahselim": {
+    "username": "Noahselim",
+    "password": "$2b$10$XNRE0V7yPMZln3KefZ8MGuCnQYo9Y5yTfQIBdGl3CAX0FBTKVNMw6",
+    "createdAt": 1796747782334,
+    "streak": 1,
+    "lastActiveDate": "2026-12-08",
+    "stats": {
+      "totalPlaytime": 0,
+      "gamesPlayed": 6,
+      "daysActive": 1,
+      "gamesLaunched": 7,
+      "roomsJoined": 0,
+      "playedGames": [
+        "spacebar-clicker",
+        "slope",
+        "paper-io-2",
+        "2048",
+        "stickman-hook",
+        "eaglercraft"
+      ]
+    },
+    "badges": {
+      "unlocked": [
+        1,
+        5,
+        2,
+        4
+      ],
       "equipped": []
     },
     "tokens": 0,
