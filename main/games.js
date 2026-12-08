@@ -296,6 +296,8 @@ async function loadGame(gameData) {
     });
 
     page.replaceChildren(backButton, iframe);
+    
+iframe.focus();
 
     backButton.addEventListener("click", () => {
       if (currentBlobURL) {
