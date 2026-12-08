@@ -1,182 +1,236 @@
-<svg xmlns="http://w3.org" width="100%" height="100%">
-  <foreignObject width="100%" height="100%">
-    <html xmlns="http://w3.org" lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Maple</title>
-        <style><![CDATA[
-          html, body {
-            margin: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #0f172a;
-            font-family: system-ui, -apple-system, sans-serif;
-            color: #e2e8f0;
-          }
-          #loader {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            background-color: #0f172a;
-            z-index: 10;
-            transition: opacity 0.25s ease;
-          }
-          .spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid rgba(255, 255, 255, 0.15);
-            border-top-color: #38bdf8;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-          }
-          @keyframes spin {
-            to { transform: rotate(360deg); }
-          }
-          #status {
-            font-size: 14px;
-            color: #94a3b8;
-            margin: 0;
-          }
-          #app-frame {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: none;
-          }
-        ]]></style>
-      </head>
-      <body>
-        <!-- Loading Overlay -->
-        <div id="loader">
-          <div class="spinner"></div>
-          <p id="status">Connecting to Maple...</p>
-        </div>
 
-        <!-- Target Frame -->
-        <iframe id="app-frame" title="Maple"></iframe>
-
-        <script><![CDATA[
-          (() => {
-            const CONFIG = {
-              mirrors: [
-                "https://jsdelivr.net",
-                "https://jsdelivr.net",
-                "https://jsdelivr.net"
-              ],
-              initialPage: "chat.html",
-              timeoutMs: 5000
-            };
-
-            const statusEl = document.getElementById("status");
-            const loaderEl = document.getElementById("loader");
-            const frameEl = document.getElementById("app-frame");
-
-            let activeMirror = null;
-            const pageCache = new Map();
-
-            // Script injected into every loaded page to intercept relative .html link clicks
-            const navInterceptorScript = `
-              <script>
-                document.addEventListener("click", (e) => {
-                  const link = e.target.closest("a");
-                  if (!link) return;
-
-                  const rawHref = link.getAttribute("href");
-                  if (!rawHref || rawHref.startsWith("http") || rawHref.startsWith("#")) return;
-
-                  if (rawHref.endsWith(".html")) {
-                    e.preventDefault();
-                    window.parent.postMessage({ type: "MAPLE_NAVIGATE", page: rawHref }, "*");
-                  }
-                });
-              <\/script>
-            `;
-
-            async function fetchWithTimeout(url) {
-              const controller = new AbortController();
-              const timer = setTimeout(() => controller.abort(), CONFIG.timeoutMs);
-              try {
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(timer);
-                return res.ok ? await res.text() : null;
-              } catch {
-                clearTimeout(timer);
-                return null;
-              }
-            }
-
-            async function loadPage(pagePath) {
-              const cleanPath = pagePath.replace(/^\.?\//, "");
-
-              // Return from memory cache if already visited
-              if (pageCache.has(cleanPath)) {
-                renderHtml(pageCache.get(cleanPath), activeMirror);
-                return;
-              }
-
-              statusEl.textContent = `Loading ${cleanPath}...`;
-              loaderEl.style.display = "flex";
-              loaderEl.style.opacity = "1";
-
-              // Try active mirror first, otherwise fall back through all mirrors
-              const candidates = activeMirror
-                ? [activeMirror, ...CONFIG.mirrors.filter(m => m !== activeMirror)]
-                : CONFIG.mirrors;
-
-              for (const mirror of candidates) {
-                const html = await fetchWithTimeout(`${mirror}${cleanPath}`);
-                if (html) {
-                  activeMirror = mirror;
-                  pageCache.set(cleanPath, html);
-                  renderHtml(html, mirror);
-                  return;
-                }
-              }
-
-              statusEl.textContent = `Failed to load ${cleanPath}.`;
-            }
-
-            function renderHtml(rawHtml, baseUrl) {
-              const baseTag = `<base href="${baseUrl}" />`;
-              let patched = rawHtml.includes("<head>")
-                ? rawHtml.replace("<head>", `<head>\n    ${baseTag}`)
-                : `${baseTag}\n${rawHtml}`;
-
-              patched = patched.includes("</body>")
-                ? patched.replace("</body>", `${navInterceptorScript}\n</body>`)
-                : `${patched}\n${navInterceptorScript}`;
-
-              frameEl.onload = () => {
-                frameEl.style.display = "block";
-                loaderEl.style.opacity = "0";
-                setTimeout(() => {
-                  loaderEl.style.display = "none";
-                }, 250);
-              };
-
-              frameEl.srcdoc = patched;
-            }
-
-            // Listen for link clicks inside the iframe
-            window.addEventListener("message", (event) => {
-              if (event.data?.type === "MAPLE_NAVIGATE" && event.data.page) {
-                loadPage(event.data.page);
-              }
-            });
-
-            // Boot initial page
-            loadPage(CONFIG.initialPage);
-          })();
-        ]]></script>
-      </body>
-    </html>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  width="100%"
+  height="100%"
+  viewBox="0 0 1280 800"
+  preserveAspectRatio="none"
+  style="position:fixed;inset:0;display:block;overflow:hidden;"
+>
+  <foreignObject
+    id="html-container"
+    x="0"
+    y="0"
+    width="1280"
+    height="800"
+  >
+    <xhtml:div
+      xmlns="http://www.w3.org/1999/xhtml"
+      id="html-wrapper"
+      style="width:100%;height:100%;overflow:auto;"
+    >
+      <xhtml:p>Loading Maple...</xhtml:p>
+    </xhtml:div>
   </foreignObject>
+
+  <script>
+    <![CDATA[
+      const XHTML_NS = "http://www.w3.org/1999/xhtml";
+
+      const svg = document.documentElement;
+      const foreignObject = document.getElementById("html-container");
+      const wrapper = document.getElementById("html-wrapper");
+      const pageUrl = new URL("chat.html", document.location.href);
+
+
+      function resizePage() {
+        const width = Math.max(document.documentElement.clientWidth, 1);
+        const height = Math.max(document.documentElement.clientHeight, 1);
+
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        foreignObject.setAttribute("width", width);
+        foreignObject.setAttribute("height", height);
+      }
+
+      function createXHTML(tag) {
+        return document.createElementNS(XHTML_NS, tag);
+      }
+
+      function resolveURL(value, base) {
+        if (
+          !value ||
+          value.startsWith("#") ||
+          /^(data:|blob:|javascript:|mailto:|tel:)/i.test(value)
+        ) {
+          return value;
+        }
+
+        try {
+          return new URL(value, base).href;
+        } catch {
+          return value;
+        }
+      }
+
+      function rewriteInlineCSS(css, base) {
+        return css.replace(
+          /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
+          (match, doubleQuoted, singleQuoted, unquoted) => {
+            const original = (
+              doubleQuoted ?? singleQuoted ?? unquoted ?? ""
+            ).trim();
+
+            if (
+              !original ||
+              /^(data:|blob:|#)/i.test(original)
+            ) {
+              return match;
+            }
+
+            return `url("${resolveURL(original, base)}")`;
+          }
+        );
+      }
+
+      async function loadPage() {
+        try {
+          const response = await fetch(pageUrl);
+
+          if (!response.ok) {
+            throw new Error(`HTML request failed: ${response.status}`);
+          }
+
+          const html = await response.text();
+
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, "text/html");
+
+          wrapper.innerHTML = "";
+
+          // External stylesheets.
+          for (const oldLink of doc.querySelectorAll(
+            'link[rel~="stylesheet"]'
+          )) {
+            const link = createXHTML("link");
+
+            for (const attr of oldLink.attributes) {
+              if (attr.name !== "href") {
+                link.setAttribute(attr.name, attr.value);
+              }
+            }
+
+            link.href = resolveURL(
+              oldLink.getAttribute("href"),
+              pageUrl
+            );
+
+            wrapper.appendChild(link);
+          }
+
+          // Inline styles.
+          for (const oldStyle of doc.querySelectorAll("style")) {
+            const style = createXHTML("style");
+
+            style.textContent = rewriteInlineCSS(
+              oldStyle.textContent,
+              pageUrl
+            );
+
+            wrapper.appendChild(style);
+          }
+
+          const content = createXHTML("div");
+          content.id = "loaded-page";
+          content.style.width = "100%";
+          content.style.minHeight = "100%";
+
+          const body = doc.body.cloneNode(true);
+
+          body.querySelectorAll("script").forEach((script) => {
+            script.remove();
+          });
+
+          const elements = [
+            body,
+            ...body.querySelectorAll("*")
+          ];
+
+          for (const element of elements) {
+            for (const attribute of [
+              "src",
+              "href",
+              "poster",
+              "action",
+              "formaction"
+            ]) {
+              if (element.hasAttribute(attribute)) {
+                element.setAttribute(
+                  attribute,
+                  resolveURL(
+                    element.getAttribute(attribute),
+                    pageUrl
+                  )
+                );
+              }
+            }
+
+            if (element.hasAttribute("style")) {
+              element.setAttribute(
+                "style",
+                rewriteInlineCSS(
+                  element.getAttribute("style"),
+                  pageUrl
+                )
+              );
+            }
+          }
+
+          content.innerHTML = body.innerHTML;
+          wrapper.appendChild(content);
+
+          // External and inline scripts.
+          for (const oldScript of doc.querySelectorAll("script")) {
+            const script = createXHTML("script");
+
+            for (const attr of oldScript.attributes) {
+              if (attr.name !== "src") {
+                script.setAttribute(attr.name, attr.value);
+              }
+            }
+
+            const src = oldScript.getAttribute("src");
+
+            if (src) {
+              script.src = resolveURL(src, pageUrl);
+              script.async = false;
+
+              wrapper.appendChild(script);
+
+              await new Promise((resolve, reject) => {
+                script.onload = resolve;
+                script.onerror = () => reject(
+                  new Error(`Failed to load ${script.src}`)
+                );
+              });
+            } else {
+              script.textContent = oldScript.textContent;
+              wrapper.appendChild(script);
+            }
+          }
+
+          if (document.fonts) {
+            await document.fonts.ready;
+          }
+
+        } catch (error) {
+          console.error("Maple loading error:", error);
+
+          wrapper.innerHTML = "";
+
+          const message = createXHTML("p");
+          message.textContent = `Failed to load Maple: ${error.message}`;
+          message.style.padding = "20px";
+          message.style.color = "red";
+
+          wrapper.appendChild(message);
+        }
+      }
+
+      resizePage();
+      window.addEventListener("resize", resizePage);
+
+      loadPage();
+    ]]>
+  </script>
 </svg>
