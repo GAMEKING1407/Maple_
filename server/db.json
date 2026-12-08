@@ -1,0 +1,35 @@
+{
+  "buggle": {
+    "username": "Buggle",
+    "password": "$2b$10$YUv.yW7fBpKuAnjzGDbyYeOZePeO25BnuX4oijALf8YqadLL2PXg.",
+    "createdAt": 1794604305341,
+    "streak": 1,
+    "lastActiveDate": "2026-11-13",
+    "stats": {
+      "totalPlaytime": 0,
+      "gamesPlayed": 5,
+      "daysActive": 1,
+      "gamesLaunched": 5,
+      "roomsJoined": 0,
+      "playedGames": [
+        "spacebar-clicker",
+        "stickman-hook",
+        "paper-io-2",
+        "2048",
+        "slope"
+      ],
+      "tokens": 0
+    },
+    "badges": {
+      "unlocked": [
+        1,
+        5,
+        2,
+        4
+      ],
+      "equipped": []
+    },
+    "tokens": 0,
+    "savedScore": 0
+  }
+}

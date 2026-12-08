@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Getting Started",
+    "id": 1,
+    "info": {
+      "category": "games_played",
+      "value": 1
+    },
+    "tier": "common"
+  },
+  {
+    "name": "Explorer",
+    "id": 2,
+    "info": {
+      "category": "games_played",
+      "value": 5
+    },
+    "tier": "uncommon"
+  },
+  {
+    "name": "Game Collector",
+    "id": 3,
+    "info": {
+      "category": "games_played",
+      "value": 25
+    },
+    "tier": "rare"
+  },
+  {
+    "name": "Hoarder",
+    "id": 4,
+    "info": {
+      "category": "games_unique",
+      "value": 5
+    },
+    "tier": "uncommon"
+  },
+  {
+    "name": "Idler",
+    "id": 5,
+    "info": {
+      "category": "games_tags",
+      "value": "idle"
+    },
+    "tier": "uncommon"
+  }
+]
