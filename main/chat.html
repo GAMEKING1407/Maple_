@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maple</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="games.html">Games</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+
+    <main>
+      <h1 id="heading"></h1>
+
+      <section id="setup-container">
+        <h2 id="auth-title">Sign In</h2>
+
+        <form id="setup-form">
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Username"
+            minlength="3"
+            maxlength="25"
+            required
+          />
+
+          <input
+            type="password"
+            id="password-input"
+            placeholder="Password"
+            minlength="8"
+            required
+          />
+
+          <button type="submit" id="auth-submit-btn">Sign In</button>
+        </form>
+
+        <button type="button" id="toggle-auth-mode">
+          Need an account? Register
+        </button>
+
+        <p id="auth-error"></p>
+      </section>
+
+      <section id="page" style="display: none">
+        <form id="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Type a message..."
+            maxlength="500"
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit">Send</button>
+
+          <div id="chat-container"></div>
+
+          <div id="me">
+            <section id="badge-section">
+              <h2>Badges</h2>
+              <div id="badges"></div>
+            </section>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="badges.js"></script>
+    <script type="module" src="chat.js"></script>
+  </body>
+</html>
