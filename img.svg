@@ -1,0 +1,23 @@
+<svg xmlns="http://w3.org" viewBox="0 0 1200 800" width="100%" height="100%">
+  <!-- 1. Link to an external CSS file -->
+  <defs>
+    <style type="text/css">
+      @import url("");
+    </style>
+  </defs>
+
+  <!-- 2. Embed full HTML inside the SVG viewport -->
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <div xmlns="http://w3.org" id="app-root">
+      <header>
+        <h1>Dynamic SVG Web App</h1>
+        <!-- Standard HTML links work normally inside foreignObject -->
+        <nav id="nav-links">Loading navigation...</nav>
+      </header>
+      
+      <main id="dynamic-content">
+        <p>Fetching data from backend...</p>
+      </main>
+    </div>
+  </foreignObject>
+</svg>
