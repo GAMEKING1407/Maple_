@@ -3,8 +3,8 @@
   --primary-hover: #a95505;
   --background: #faf7f0;
   --text: #29251f;
-  --special-text: #3a3226;
-  --light: hsl(30, 84%, 64%);
+  --special-text: hsl(36, 21%, 19%);
+  --light: #f0a356;
 }
 
 * {
