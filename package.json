@@ -8,6 +8,7 @@
     "groq-sdk": "^1.6.0",
     "jsonwebtoken": "^9.0.3",
     "marked": "^18.4.1",
+    "pm2": "^7.1.4",
     "ws": "^8.22.2"
   },
   "allowScripts": {
