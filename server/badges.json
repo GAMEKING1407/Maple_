@@ -43,5 +43,14 @@
       "value": "idle"
     },
     "tier": "uncommon"
+  },
+  {
+    "name": "Greedy",
+    "id": 5,
+    "info": {
+      "category": "games_launched",
+      "value": 5
+    },
+    "tier": "rare"
   }
 ]
