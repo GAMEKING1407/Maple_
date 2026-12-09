@@ -1,0 +1,10 @@
+{
+"default": {
+    "--primary": "#c56606",
+    "--primary-hover": "#a95505",
+    "--background": "#faf7f0",
+    "--text": "#29251f",
+    "--special-text": "#3a3226",
+    "--light": "#f0a458"
+  },
+}
