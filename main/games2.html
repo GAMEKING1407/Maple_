@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gmshelf Runner</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; display: flex; height: 100vh; background: #121212; color: #fff; }
+    #sidebar { width: 280px; overflow-y: auto; border-right: 1px solid #333; padding: 16px; }
+    #game-list { list-style: none; padding: 0; margin: 12px 0 0; }
+    #game-list li { padding: 8px; cursor: pointer; border-radius: 4px; }
+    #game-list li:hover { background: #2a2a2a; }
+    #player-container { flex: 1; display: flex; flex-direction: column; }
+    #game-frame { flex: 1; border: none; width: 100%; height: 100%; background: #000; }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <label for="repo-select"><strong>Select Repo:</strong></label>
+    <select id="repo-select">
+      <option value="seraph">seraph</option>
+      <option value="truffled">truffled</option>
+      <option value="ugs">ugs</option>
+      <option value="ckv">ckv</option>
+    </select>
+    <ul id="game-list">Loading games...</ul>
+  </div>
+
+  <div id="player-container">
+    <iframe id="game-frame" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    const CDN_BASE = "https://jsdelivr.net";
+    const repoSelect = document.getElementById("repo-select");
+    const gameList = document.getElementById("game-list");
+    const gameFrame = document.getElementById("game-frame");
+
+    async function loadShelf(repo) {
+      gameList.innerHTML = "Loading...";
+      try {
+        // Fetch the JSON catalog for the chosen gmshelf repo
+        const res = await fetch(`${CDN_BASE}/${repo}/${repo}.json`);
+        const games = await res.json();
+
+        gameList.innerHTML = "";
+        games.forEach((game) => {
+          const li = document.createElement("li");
+          li.textContent = game.name;
+          li.onclick = () => runGame(repo, game.url);
+          gameList.appendChild(li);
+        });
+      } catch (err) {
+        gameList.innerHTML = `Failed to load ${repo}.json`;
+        console.error(err);
+      }
+    }
+
+    function runGame(repo, gamePath) {
+      // Resolve relative paths against the jsDelivr repo root, or use full URL if provided
+      const fullUrl = gamePath.startsWith("http")
+        ? gamePath
+        : `${CDN_BASE}/${repo}/${gamePath.replace(/^\/+/, "")}`;
+
+      gameFrame.src = fullUrl;
+    }
+
+    repoSelect.addEventListener("change", (e) => loadShelf(e.target.value));
+    loadShelf(repoSelect.value);
+  </script>
+</body>
+</html>
