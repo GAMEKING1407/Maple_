@@ -10,58 +10,60 @@
 
 <body>
   <nav>
-  <nav>
-    <a href="games.html">Games</a>
-    <a href="chat.html">Chat</a>    
-  </nav>
+    <nav>
+      <a href="games.html">Games</a>
+      <a href="chat.html">Chat</a>
+    </nav>
 
-<a href="https://discord.gg/mcURSKcWnu" target="_blank" rel="noopener noreferrer" aria-label="Join the Maple Discord">
+    <a href="https://discord.gg/mcURSKcWnu" target="_blank" rel="noopener noreferrer"
+      aria-label="Join the Maple Discord">
 
-  <img src="../assets/discord.svg">
-</a>
+      <object data="../assets/discord.svg" type="image/svg+xml">
+      </object>
+    </a>
 
-  <main>
-    <h1 id="heading"></h1>
+    <main>
+      <h1 id="heading"></h1>
 
-    <section id="setup-container">
-      <h2 id="auth-title">Sign In</h2>
+      <section id="setup-container">
+        <h2 id="auth-title">Sign In</h2>
 
-      <form id="setup-form">
-        <input type="text" id="username-input" placeholder="Username" minlength="3" maxlength="25" required />
+        <form id="setup-form">
+          <input type="text" id="username-input" placeholder="Username" minlength="3" maxlength="25" required />
 
-        <input type="password" id="password-input" placeholder="Password" minlength="8" required />
+          <input type="password" id="password-input" placeholder="Password" minlength="8" required />
 
-        <button type="submit" id="auth-submit-btn">Sign In</button>
-      </form>
+          <button type="submit" id="auth-submit-btn">Sign In</button>
+        </form>
 
-      <button type="button" id="toggle-auth-mode">
-        Need an account? Register
-      </button>
+        <button type="button" id="toggle-auth-mode">
+          Need an account? Register
+        </button>
 
-      <p id="auth-error"></p>
-    </section>
+        <p id="auth-error"></p>
+      </section>
 
-    <section id="page" style="display: none">
-      <form id="chat-form">
-        <input type="text" id="chat-input" placeholder="Type a message..." maxlength="500" autocomplete="off"
-          required />
+      <section id="page" style="display: none">
+        <form id="chat-form">
+          <input type="text" id="chat-input" placeholder="Type a message..." maxlength="500" autocomplete="off"
+            required />
 
-        <button type="submit">Send</button>
+          <button type="submit">Send</button>
 
-        <div id="chat-container"></div>
+          <div id="chat-container"></div>
 
-        <div id="me">
-          <section id="badge-section">
-            <h2>Badges</h2>
-            <div id="badges"></div>
-          </section>
-        </div>
-      </form>
-    </section>
-  </main>
+          <div id="me">
+            <section id="badge-section">
+              <h2>Badges</h2>
+              <div id="badges"></div>
+            </section>
+          </div>
+        </form>
+      </section>
+    </main>
 
-  <script type="module" src="badges.js"></script>
-  <script type="module" src="chat.js"></script>
+    <script type="module" src="badges.js"></script>
+    <script type="module" src="chat.js"></script>
 </body>
 
 </html>
