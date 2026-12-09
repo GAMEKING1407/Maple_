@@ -6,17 +6,6 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
-async function request() {
-  const completion = await groq.chat.completions.create({
-    messages: [{ role: 'user', content: 'Hello from server.js!' }],
-    model: 'llama-3.3-70b-versatile',
-  });
-
-  console.log(completion.choices[0]?.message?.content);
-}
-
-request();
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
