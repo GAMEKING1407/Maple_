@@ -201,3 +201,12 @@ nav {
   text-align: center;
   border-radius: 0.375rem;
 }
+
+#discord a {
+  background-color: #ffffff00;
+  transition: 50ms;
+}
+
+#discord a:hover {
+  transform: scale(1.1);
+}
